@@ -7,6 +7,15 @@ resource "aws_codeconnections_host" "codeconnections_hosts" {
   region            = each.value.region
   tags              = each.value.tags
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "vpc_configuration" {
     for_each = each.value.vpc_configuration != null ? each.value.vpc_configuration : []
     content {
